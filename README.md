@@ -40,3 +40,5 @@ Plain HTML, CSS, and vanilla JavaScript. No build step or dependencies; works of
 ## Development Tips
 - Serve locally for best results (e.g., `python -m http.server 8000`) or open the file directly.
 - To reset an event, refresh the page and re-enter players.
+
+Copyright 2025 901 ULTRA League
