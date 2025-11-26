@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ULTRAMAN Swiss Rounds</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="glow"></div>
+  <header class="hero">
+    <div class="eyebrow">ULTRAMAN CARD GAME</div>
+    <h1>Swiss Rounds Director</h1>
+    <p>Pair, score, and track standings for every round until a champion emerges.</p>
+  </header>
+
+  <main class="grid">
+    <section class="card" id="setup-card">
+      <div class="card-header">
+        <h2>Event Setup</h2>
+        <span class="pill" id="recommendation">—</span>
+      </div>
+      <form id="setup-form" class="stack">
+        <label class="field">
+          <span>Number of players</span>
+          <input type="number" id="player-count" min="2" max="64" required />
+        </label>
+        <label class="field">
+          <span>Player names (optional)</span>
+          <textarea id="player-names" rows="5" placeholder="One name per line. Missing names will auto-fill as Player 1, Player 2, ..."></textarea>
+        </label>
+        <div class="hint">Pairing uses Swiss logic: keep players with similar records together, avoid rematches when possible, assign a bye if needed.</div>
+        <button type="submit" class="primary">Create event &amp; pair round 1</button>
+      </form>
+    </section>
+
+    <section class="card" id="round-card">
+      <div class="card-header">
+        <div>
+          <p class="eyebrow">Current round</p>
+          <h2 id="round-title">Waiting for event...</h2>
+        </div>
+        <span class="pill" id="round-pill">0 / 0</span>
+      </div>
+      <div id="winner-alert" class="alert hidden"></div>
+      <div id="round-content" class="stack muted">
+        <p>Enter players to start pairing.</p>
+      </div>
+      <div class="actions">
+        <button id="save-results" class="primary" disabled>Save results</button>
+        <button id="pair-next" disabled>Pair next round</button>
+      </div>
+    </section>
+
+    <section class="card" id="standings-card">
+      <div class="card-header">
+        <div>
+          <p class="eyebrow">Standings</p>
+          <h2>Leaderboard</h2>
+        </div>
+        <span class="pill" id="round-count">0 rounds</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>W</th>
+              <th>L</th>
+              <th>D</th>
+              <th>Points</th>
+              <th>Opponents</th>
+            </tr>
+          </thead>
+          <tbody id="standings-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="history-card">
+      <div class="card-header">
+        <div>
+          <p class="eyebrow">History</p>
+          <h2>Round log</h2>
+        </div>
+      </div>
+      <div id="history-body" class="history-list muted">
+        <p>No rounds yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
